@@ -1,5 +1,4 @@
-
-const API_URL = "http://192.168.2.212:5146";
+const API_URL = "http://10.90.146.15:5146";
 
 export async function testarConexao() {
     try {
