@@ -29,7 +29,7 @@ export default function Login() {
 
         if (!resultado.sucesso) {
             setErroLogin(
-                "Matrícula ou senha incorretos. Verifique seus dados e tente novamente."
+                resultado.mensagem || "Não foi possível realizar o login."
             );
             return;
         }

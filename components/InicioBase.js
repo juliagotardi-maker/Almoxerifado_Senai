@@ -1,7 +1,6 @@
 
 import React from "react";
-import {View, Text, TouchableOpacity, StyleSheet, ScrollView, StatusBar, Image} from "react-native";
-
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, StatusBar, Image } from "react-native";
 import { useRouter } from "expo-router";
 
 export default function InicioBase({ usuario }) {
@@ -338,18 +337,20 @@ const Styles = StyleSheet.create({
     },
 
     botaoVoltar: {
-        backgroundColor: "#E30613",
-        padding: 15,
-        borderRadius: 10,
+        backgroundColor: "#F5F5F5",
+        padding: 13,
+        borderRadius: 8,
         alignItems: "center",
         marginTop: 20,
-        marginBottom: 25
+        marginBottom: 25,
+        borderWidth: 1,
+        borderColor: "#EEEEEE"
     },
 
     textoBotaoVoltar: {
-        color: "#FFFFFF",
-        fontSize: 15,
-        fontWeight: "bold"
+        color: "#666666",
+        fontSize: 13,
+        fontWeight: "600"
     },
 
     footer: {

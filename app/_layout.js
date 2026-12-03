@@ -1,4 +1,3 @@
-
 import { Slot } from "expo-router";
 import { AuthProvider } from "../context/AuthContext";
 

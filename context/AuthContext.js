@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState } from "react";
 import API_URL from "../services/api";
 
@@ -12,7 +11,7 @@ export function AuthProvider({ children }) {
         try {
             setCarregando(true);
 
-            const resposta = await fetch(`${API_URL}/api/Usuarios/login`, {
+            const resposta = await fetch(`${API_URL}/api/Login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -34,11 +33,11 @@ export function AuthProvider({ children }) {
                 };
             }
 
-            setUsuario(dados);
+            setUsuario(dados.usuario);
 
             return {
                 sucesso: true,
-                usuario: dados
+                usuario: dados.usuario
             };
 
         } catch (erro) {

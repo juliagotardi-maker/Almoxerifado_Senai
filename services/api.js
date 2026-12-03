@@ -1,4 +1,4 @@
-const API_URL = "http://10.90.154.77:5146";
+const API_URL = "http://10.90.146.15:5146";
 
 export async function testarConexao() {
     try {
@@ -11,7 +11,6 @@ export async function testarConexao() {
 
         console.log("Backend respondeu com erro:", resposta.status);
         return false;
-
     } catch (erro) {
         console.log("Erro ao conectar com o backend:", erro);
         return false;
@@ -46,6 +45,38 @@ export async function buscarEmprestimos() {
     }
 
     return await resposta.json();
+}
+
+export async function buscarSalas() {
+    const resposta = await fetch(`${API_URL}/api/Salas`);
+
+    if (!resposta.ok) {
+        throw new Error("Não foi possível buscar as salas.");
+    }
+
+    return await resposta.json();
+}
+
+export async function criarEmprestimo(dados) {
+    const resposta = await fetch(`${API_URL}/api/Emprestimos`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(dados)
+    });
+
+    const resultado = await resposta.json().catch(() => null);
+
+    if (!resposta.ok) {
+        throw new Error(
+            resultado?.mensagem ||
+            resultado?.title ||
+            "Não foi possível registrar o empréstimo."
+        );
+    }
+
+    return resultado;
 }
 
 export default API_URL;
